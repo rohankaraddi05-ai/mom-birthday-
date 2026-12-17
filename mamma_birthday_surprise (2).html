@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d2b">
+<title>For Mamma — From Your Bubba</title>
+<style>
+:root{--night:#080c29;--blue:#111943;--gold:#ffe6a3;--pink:#ffd6e7;--lav:#dcd8ff}
+*{box-sizing:border-box}
+body{margin:0;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 10%,#28356e 0%,#11183e 38%,#070a20 100%);min-height:100vh;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.55)}}
+.moon{position:fixed;top:7vh;right:9vw;width:100px;height:100px;border-radius:50%;background:#fff0c5;box-shadow:0 0 30px #ffe8b477,0 0 90px #b9c9ff44;z-index:0}
+.moon:after{content:"";position:absolute;left:29px;top:-10px;width:100px;height:100px;border-radius:50%;background:#18214e}
+main{position:relative;z-index:1;max-width:850px;margin:auto;padding:30px 18px 70px}
+.hero{text-align:center;min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(46px,10vw,86px);font-weight:normal;line-height:1.02;margin:18px 0;color:#fff3d5;text-shadow:0 0 28px #ffe6a366}
+.subtitle{font-size:clamp(17px,4vw,22px);color:#e1e4ff;max-width:540px;line-height:1.6}
+button,.upload-label{border:1px solid #ffe6a388;background:linear-gradient(135deg,#ffe8b9,#f7c9dc);color:#202448;padding:14px 23px;border-radius:999px;font-weight:bold;cursor:pointer;font-size:15px;box-shadow:0 8px 28px #0004;display:inline-block}
+button:hover,.upload-label:hover{transform:translateY(-2px)}
+.hero button{margin-top:22px}
+section{margin:28px 0;padding:28px 22px;border:1px solid #ffffff26;border-radius:24px;background:linear-gradient(145deg,#ffffff12,#ffffff06);backdrop-filter:blur(8px);box-shadow:0 14px 40px #0002}
+h2{text-align:center;font-size:clamp(27px,6vw,38px);font-weight:normal;color:var(--gold);margin:0 0 16px}
+.lead{text-align:center;color:#e7e7ff;line-height:1.8;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:20px}
+.reason{padding:18px 14px;border-radius:18px;background:#ffffff10;text-align:center;line-height:1.5;color:#f5eafa;border:1px solid #ffffff17}
+.reason span{display:block;font-size:25px;margin-bottom:8px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+.photo{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#ffffff12;border:1px dashed #ffe6a377;display:flex;align-items:center;justify-content:center;text-align:center;color:#d9dcff;padding:8px;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo span{font:13px Arial,sans-serif}
+input[type=file]{display:none}
+.letter{font-size:18px;line-height:1.9;color:#fff0f4;white-space:pre-line}
+.sign{text-align:right;color:var(--gold);font-style:italic;font-size:20px;margin-top:20px}
+.footer{text-align:center;color:#c6c9e9;padding:35px 0 15px;font-size:14px}
+.tiny{font:12px Arial,sans-serif;color:#c5c9ee;text-align:center;line-height:1.6}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#surprise{display:none}
+.sparkle{color:var(--gold)}
+@media(max-width:520px){.moon{width:70px;height:70px;right:5vw;top:4vh}.moon:after{width:70px;height:70px;left:22px;top:-7px}section{padding:24px 16px}.hero{min-height:82vh}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="moon"></div>
+<main>
+  <header class="hero">
+    <div class="eyebrow">A little universe, made just for you</div>
+    <h1>Happy Birthday,<br><span class="sparkle">Mamma</span> 🤍</h1>
+    <p class="subtitle">Some people make the world feel softer, safer and brighter. You are that person to me.</p>
+    <button id="openBtn">Open your little surprise ✨</button>
+    <p class="tiny" style="margin-top:16px">Made with all my love, by your Bubba</p>
+  </header>
+
+  <div id="surprise">
+    <section>
+      <h2>To my favourite star 🌙</h2>
+      <p class="lead">If the sky could keep all the reasons someone is special, it would need more stars just for you. I hope today gives a little of the happiness you bring into my life.</p>
+      <div class="controls"><button id="musicBtn">♫ Play birthday tune</button></div>
+      <p class="tiny">A tiny cheerful tune is created right here when you press play.</p>
+    </section>
+
+    <section>
+      <h2>Our little memories 📸</h2>
+      <p class="lead">Add your favourite pictures together. They stay in this page on this device while it is open; choose them again if you share the page with someone else.</p>
+      <div class="controls"><label class="upload-label" for="photos">＋ Add our photos</label><input id="photos" type="file" accept="image/*" multiple></div>
+      <div class="gallery" id="gallery">
+        <div class="photo"><span>Your favourite memory goes here ✨</span></div>
+        <div class="photo"><span>A moment that makes you smile 🤍</span></div>
+        <div class="photo"><span>One more beautiful memory 🌙</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Little things I love about you</h2>
+      <div class="grid">
+        <div class="reason"><span>🤍</span>The way you make me feel cared for.</div>
+        <div class="reason"><span>🌷</span>Your kindness, even in little things.</div>
+        <div class="reason"><span>✨</span>How one message from you can brighten my day.</div>
+        <div class="reason"><span>🌙</span>The comfort of knowing you're my Mamma.</div>
+        <div class="reason"><span>🫶</span>Your laughter and the memories we share.</div>
+        <div class="reason"><span>⭐</span>Simply being wonderfully, completely you.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>A letter from your Bubba 💌</h2>
+      <div class="letter">Happy Birthday, Mamma! 🤍
+
+I wish I could find words beautiful enough to describe what you mean to me, but somehow every word feels too small.
+
+You came into my life as a sister, but you became so much more: someone I look up to, someone whose care means the world to me, and someone who has a very special place in my heart.
+
+You might not realise how much the smallest things mean to me. A little conversation, a silly nickname, your advice, or simply calling me your Bubba can make my entire day.
+
+I hope this new year of your life brings you peaceful mornings, genuine happiness, exciting opportunities and a thousand reasons to smile. I hope you always see how precious you are, not just to me, but to everyone lucky enough to know you.
+
+No matter how busy life gets, I will always be cheering for you. You deserve all the love and goodness this world can offer.
+
+Thank you for being my Mamma. I love you so much. 🤍</div>
+      <div class="sign">Forever your Bubba 🫂</div>
+    </section>
+
+    <section>
+      <h2>One last wish 🌠</h2>
+      <p class="lead">May every star you wish upon bring you closer to something beautiful. Keep shining, Mamma. The world is lovelier with you in it.</p>
+      <p class="lead" style="font-size:25px;color:#ffe6a3">I love you, Mamma. 🤍</p>
+    </section>
+  </div>
+  <footer class="footer">Under the same sky, always. ✨<br><span class="tiny">A birthday universe made with love by Bubba.</span></footer>
+</main>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<115;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.opacity=.25+Math.random()*.7;starField.appendChild(s)}
+document.getElementById('openBtn').addEventListener('click',()=>{document.getElementById('surprise').style.display='block';document.getElementById('surprise').scrollIntoView({behavior:'smooth'});document.getElementById('openBtn').textContent='Your surprise is open 🤍'});
+document.getElementById('photos').addEventListener('change',e=>{const gallery=document.getElementById('gallery');gallery.innerHTML='';[...e.target.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file);const card=document.createElement('div');card.className='photo';const img=document.createElement('img');img.src=url;img.alt='A shared memory';card.appendChild(img);gallery.appendChild(card)})});
+let audioCtx=null,playing=false,stopTimer=null;
+function playTune(){
+ if(playing){if(audioCtx)audioCtx.close();audioCtx=null;playing=false;clearTimeout(stopTimer);document.getElementById('musicBtn').textContent='♫ Play birthday tune';return}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('Audio is not supported in this browser.');return}
+ audioCtx=new AC();playing=true;document.getElementById('musicBtn').textContent='Ⅱ Stop birthday tune';
+ const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46,523.25,523.25,1046.5,880,698.46,659.25,587.33,932.33,932.33,880,698.46,783.99,698.46];
+ const start=audioCtx.currentTime;
+ notes.forEach((freq,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start+i*.28);gain.gain.exponentialRampToValueAtTime(.12,start+i*.28+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+i*.28+.23);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(start+i*.28);osc.stop(start+i*.28+.25)});
+ stopTimer=setTimeout(()=>{if(audioCtx)audioCtx.close();audioCtx=null;playing=false;document.getElementById('musicBtn').textContent='♫ Play birthday tune'},notes.length*280+400)
+}
+document.getElementById('musicBtn').addEventListener('click',playTune);
+</script>
+</body></html>
